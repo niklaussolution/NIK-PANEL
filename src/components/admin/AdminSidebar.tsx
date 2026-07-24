@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard, Users, ShoppingCart, Server,
   Package, LogOut, Bell,
-  Menu, X, ChevronRight, Shield, CreditCard,
+  Menu, X, ChevronRight, Shield, CreditCard, Send,
 } from "lucide-react";
 import { collection, onSnapshot, query, where, doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -24,6 +24,7 @@ const navItems = [
   { href: "/admin/orders",         label: "Orders",         icon: ShoppingCart },
   { href: "/admin/vps",            label: "VPS Mgmt",       icon: Server },
   { href: "/admin/plans",          label: "Plans",          icon: Package },
+  { href: "/admin/reminders",      label: "Reminders",      icon: Send },
   { href: "/admin/notifications",  label: "Notifications",  icon: Bell },
 ];
 
