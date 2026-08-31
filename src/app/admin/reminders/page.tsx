@@ -130,7 +130,16 @@ export default function AdminRemindersPage() {
 
         const { sent, failed } = data.summary;
         if (sent > 0) toast.success(`📧 Email sent to ${sent} user${sent > 1 ? "s" : ""}`);
-        if (failed > 0) toast.error(`${failed} email${failed > 1 ? "s" : ""} failed`);
+        if (failed > 0) {
+          // Surface the real reason (e.g. Resend test-mode recipient restriction)
+          const firstErr = data.results?.find((r: { error?: string }) => r.error)?.error;
+          toast.error(
+            firstErr
+              ? `${failed} email${failed > 1 ? "s" : ""} failed: ${firstErr}`
+              : `${failed} email${failed > 1 ? "s" : ""} failed`,
+            { duration: 8000 }
+          );
+        }
       }
 
       // 2) WhatsApp — open wa.me links (semi-automatic, admin taps send)

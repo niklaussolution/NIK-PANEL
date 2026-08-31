@@ -15,7 +15,9 @@ export async function requestPushPermissionAndGetToken(): Promise<string | null>
     const token = await getToken(messaging, { vapidKey: VAPID_KEY });
     return token || null;
   } catch (err) {
-    console.error("FCM getToken error:", err);
+    // Non-fatal: push registration failing must never block the admin UI.
+    // Warn (not error) so Next.js's dev overlay doesn't surface it as a page error.
+    console.warn("FCM getToken skipped:", err instanceof Error ? err.message : err);
     return null;
   }
 }

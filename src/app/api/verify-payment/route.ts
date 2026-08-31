@@ -91,10 +91,10 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     });
 
-    // Update user record
+    // Update user record (merge so it works even if the doc doesn't exist yet)
     if (userId) {
       const userRef = db.collection("users").doc(userId);
-      batch.update(userRef, { phone: customerPhone, name: customerName });
+      batch.set(userRef, { phone: customerPhone, name: customerName }, { merge: true });
     }
 
     await batch.commit();
